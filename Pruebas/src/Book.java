@@ -7,12 +7,12 @@ import java.util.Objects;
 public class Book implements Comparable<Book> {
     private String title, author;
 
-    private Genero genre;
+    private GenreBook genre;
     private int pages;
     private LocalDate publication;
     private double ranking;
 
-    public Book(String title, String author, Genero genere, int pages, LocalDate publication, double ranking) {
+    public Book(String title, String author, GenreBook genere, int pages, LocalDate publication, double ranking) {
         this.title = title;
         this.author = author;
         this.genre = genere;
@@ -62,11 +62,11 @@ public class Book implements Comparable<Book> {
         this.author = author;
     }
 
-    public Genero getGenre() {
+    public GenreBook getGenre() {
         return genre;
     }
 
-    public void setGenre(Genero genre) {
+    public void setGenre(GenreBook genre) {
         this.genre = genre;
     }
 
