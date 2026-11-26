@@ -1,24 +1,39 @@
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.Objects;
 
 /**
  * @author manana
  **/
-public class Book implements Comparable<Book> {
+public class Book implements Comparable<Book>, Serializable{
     private String title, author;
+
+    static final long serialVersionUID = 43L;
 
     private GenreBook genre;
     private int pages;
-    private LocalDate publication;
+    private transient LocalDate publication;
     private double ranking;
 
-    public Book(String title, String author, GenreBook genere, int pages, LocalDate publication, double ranking) {
+    private boolean booleanPrueba;
+
+    public Book(String title, String author, GenreBook genre, int pages, LocalDate publication, double ranking) {
         this.title = title;
         this.author = author;
-        this.genre = genere;
+        this.genre = genre;
         this.pages = pages;
         this.publication = publication;
         this.ranking = ranking;
+
+        this.booleanPrueba = booleanPrueba;
+    }
+
+    public boolean isBooleanPrueba() {
+        return booleanPrueba;
+    }
+
+    public void setBooleanPrueba(boolean booleanPrueba) {
+        this.booleanPrueba = booleanPrueba;
     }
 
     @Override
@@ -31,6 +46,10 @@ public class Book implements Comparable<Book> {
                 ", publication=" + publication +
                 ", ranking=" + ranking +
                 '}';
+    }
+
+    public String getCSV(){
+        return title + ";" + author + ";" + genre + ";" + pages + ";" + publication + ";" + ranking;
     }
 
     @Override
@@ -70,13 +89,13 @@ public class Book implements Comparable<Book> {
         this.genre = genre;
     }
 
-    public int getPages() {
-        return pages;
-    }
-
-    public void setPages(int pages) {
-        this.pages = pages;
-    }
+//    public int getPages() {
+//        return pages;
+//    }
+//
+//    public void setPages(int pages) {
+//        this.pages = pages;
+//    }
 
     public LocalDate getPublication() {
         return publication;
